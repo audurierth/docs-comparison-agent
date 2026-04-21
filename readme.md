@@ -6,4 +6,4 @@ Use of an agent to compare documents based on a local RAG system and a web resea
 ```bash
 pip install -r requirements.txt
 ```
-+ Copy .env.example to .env=
++ Copy .env.example to .env
