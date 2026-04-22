@@ -2,12 +2,12 @@ import os
 
 from dotenv import load_dotenv
 from langchain_anthropic import ChatAnthropic
-from langchain_core.messages import SystemMessage
+from langchain_core.messages import SystemMessage, ToolMessage
 from langgraph.constants import START, END
 from langgraph.graph import StateGraph
 
 from src.agent.system.Conversation import ConversationState
-from src.agent.tools import tools
+from src.agent.tools import tools, tools_by_name
 
 load_dotenv()
 
@@ -64,3 +64,17 @@ class MainAgent:
             return "tool_node"
         else:
             return END #answer to the user
+
+    def tool_node(self, state: ConversationState):
+        """Performs the tool call"""
+
+        result = []
+        for tool_call in state["messages"][-1].tool_calls:
+            tool = tools_by_name[tool_call["name"]]
+            observation = tool.invoke(tool_call["args"])
+            result.append(ToolMessage(content=observation, tool_call_id=tool_call["id"]))
+
+        return {
+            "messages": result,
+            "uuid": state.get('uuid')
+        }

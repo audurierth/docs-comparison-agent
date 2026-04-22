@@ -1,4 +1,4 @@
-from typing import TypedDict, Annotated, List
+from typing import TypedDict, Annotated, List, Dict
 
 from langgraph.graph import add_messages
 
@@ -8,3 +8,5 @@ class ConversationState(TypedDict):
     messages: Annotated[List, add_messages]
     llm_calls: int
     uuid: str
+
+sessions: Dict[str, ConversationState] = {}
