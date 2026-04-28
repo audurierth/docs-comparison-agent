@@ -1,9 +1,17 @@
+import fitz
 from langchain_core.messages import HumanMessage
 
 from src.agent.MainAgent import MainAgent
 from src.agent.system.Conversation import sessions
 
-question = "Hello world !"
+doc = fitz.open("../assets/docs/as_report/procedure_recall_9p.pdf")
+whole_text = ""
+for page in doc:
+    whole_text+=page.get_text()
+    whole_text+="\n"
+print(whole_text)
+
+question = "The report is:\n" +whole_text
 
 sessions["aaa"] = {}
 sessions["aaa"]["objective"] = question
